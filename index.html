@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Atharva Sathaye — Data Scientist & ML Engineer</title>
-  <meta name="description" content="Data Analyst with 2.5 years at Accenture and UIUC. SQL, Python, Power BI. Turning ambiguous business questions into measured answers through funnel, retention, and experiment analysis." />
+  <title>Atharva Sathaye &mdash; Analytics Engineer &amp; Data Analyst</title>
+  <meta name="description" content="Data Analyst and Analytics Engineer with 2.5 years of industry experience at Accenture and graduate studies at UIUC. Specializing in SQL, Python, dbt, BigQuery, dimensional modeling, and Power BI." />
   <meta name="theme-color" content="#0b0f1a" />
 
-  <meta property="og:title" content="Atharva Sathaye — Data Scientist & ML Engineer" />
-  <meta property="og:description" content="Data Analyst with experience in SQL, Python, Power BI, and statistical modeling. Open to full-time roles." />
+  <meta property="og:title" content="Atharva Sathaye &mdash; Analytics Engineer &amp; Data Analyst" />
+  <meta property="og:description" content="Data Analyst &amp; Analytics Engineer with experience in SQL, Python, dbt, BigQuery, and Power BI. Open to full-time roles." />
   <meta property="og:type" content="website" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,7 +20,9 @@
     :root {
       --bg:        #0b0f1a;
       --surface:   #12182b;
+      --surface-hover: #18223d;
       --border:    #1e2a42;
+      --border-focus: #3b527d;
       --accent:    #4f8ef7;
       --accent-lo: #1a2d55;
       --accent-hi: #7eaeff;
@@ -33,7 +35,7 @@
       --font-body:    'Inter', sans-serif;
       --font-mono:    'JetBrains Mono', monospace;
 
-      --max-w: 1120px;
+      --max-w: 1140px;
       --gap:   clamp(2rem, 5vw, 4rem);
       --r:     12px;
     }
@@ -59,14 +61,14 @@
 
     /* ── Layout helpers ──────────────────────────────────────── */
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
-    .section    { padding: clamp(4rem, 9vw, 7rem) 0; }
+    .section    { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 
     /* ── Reveal animation ────────────────────────────────────── */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity .6s ease calc(var(--i, 0) * 80ms),
-                  transform .6s ease calc(var(--i, 0) * 80ms);
+      transform: translateY(20px);
+      transition: opacity .55s ease calc(var(--i, 0) * 70ms),
+                  transform .55s ease calc(var(--i, 0) * 70ms);
     }
     .reveal.visible { opacity: 1; transform: none; }
 
@@ -75,7 +77,7 @@
       position: fixed;
       inset: 0 0 auto;
       z-index: 100;
-      background: rgba(11,15,26,.85);
+      background: rgba(11,15,26,.88);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -83,7 +85,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      height: 64px;
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 clamp(1.25rem, 4vw, 2.5rem);
@@ -91,11 +93,11 @@
     .nav__brand {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       letter-spacing: -.01em;
       display: flex;
       align-items: center;
-      gap: .5rem;
+      gap: .6rem;
     }
     .nav__dot {
       width: 8px; height: 8px;
@@ -105,7 +107,7 @@
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: .5; transform: scale(.75); }
+      50%       { opacity: .45; transform: scale(.75); }
     }
     .nav__links {
       display: flex;
@@ -115,7 +117,7 @@
     }
     .nav__links a { transition: color .2s; }
     .nav__links a:hover { color: var(--text); }
-    .nav__right { display: flex; align-items: center; gap: 1rem; }
+    .nav__right { display: flex; align-items: center; gap: .85rem; }
     .btn--nav {
       display: inline-flex;
       align-items: center;
@@ -134,13 +136,14 @@
     .hero {
       min-height: 100svh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
-      gap: 4rem;
+      gap: 3.5rem;
       padding: 0 clamp(1.25rem, 4vw, 2.5rem);
       max-width: var(--max-w);
       margin: 0 auto;
-      padding-top: 60px;
+      padding-top: 80px;
+      padding-bottom: 3rem;
     }
     .hero__copy { align-self: center; }
     .eyebrow {
@@ -161,9 +164,9 @@
     }
     .hero__title {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-size: clamp(2.5rem, 5.5vw, 4rem);
       font-weight: 800;
-      line-height: 1.05;
+      line-height: 1.08;
       letter-spacing: -.03em;
       margin-bottom: 1.5rem;
     }
@@ -175,10 +178,10 @@
       background-clip: text;
     }
     .hero__lede {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--muted);
-      max-width: 44ch;
-      margin-bottom: 2.25rem;
+      max-width: 48ch;
+      margin-bottom: 2rem;
       line-height: 1.7;
     }
     .hero__cta {
@@ -186,7 +189,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
     .btn--primary {
       padding: .75rem 1.75rem;
@@ -206,9 +209,9 @@
       color: var(--text);
       font-weight: 500;
       font-size: .95rem;
-      transition: border-color .2s, transform .15s;
+      transition: border-color .2s, transform .15s, background .2s;
     }
-    .btn--ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .btn--ghost:hover { border-color: var(--accent); background: rgba(79,142,247,.05); transform: translateY(-2px); }
     .hero__meta {
       display: flex;
       gap: 1.5rem;
@@ -221,13 +224,14 @@
     .hero__panel {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.25rem;
     }
     .card-terminal {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r);
       overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3);
     }
     .card-terminal__bar {
       display: flex;
@@ -235,6 +239,7 @@
       gap: .5rem;
       padding: .65rem 1rem;
       border-bottom: 1px solid var(--border);
+      background: rgba(11,15,26,.5);
     }
     .card-terminal__dots { display: flex; gap: .35rem; }
     .card-terminal__dots i {
@@ -276,30 +281,31 @@
       border-radius: var(--r);
       padding: 1.25rem 1.5rem;
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
     .stat {
       display: flex;
       flex-direction: column;
-      gap: .2rem;
+      gap: .25rem;
       flex: 1;
     }
     .stat__num {
       font-family: var(--font-display);
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       font-weight: 700;
       color: var(--text);
       letter-spacing: -.02em;
     }
     .stat__label {
-      font-size: .78rem;
+      font-size: .75rem;
       color: var(--muted);
       font-family: var(--font-mono);
+      line-height: 1.35;
     }
-    .stat + .stat { border-left: 1px solid var(--border); padding-left: 1.5rem; }
+    .stat + .stat { border-left: 1px solid var(--border); padding-left: 1.25rem; }
 
     /* ── Section headings ────────────────────────────────────── */
-    .section__head { margin-bottom: 3rem; }
+    .section__head { margin-bottom: 2.75rem; }
     .section__kicker {
       font-family: var(--font-mono);
       font-size: .75rem;
@@ -310,14 +316,14 @@
     }
     .section__title {
       font-family: var(--font-display);
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
       font-weight: 700;
       letter-spacing: -.02em;
     }
     .section__sub {
       margin-top: .75rem;
       color: var(--muted);
-      max-width: 56ch;
+      max-width: 58ch;
       font-size: .97rem;
     }
 
@@ -331,8 +337,8 @@
     /* ── Projects grid ───────────────────────────────────────── */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.35rem;
     }
     .project-card {
       background: var(--surface);
@@ -350,60 +356,122 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(79,142,247,.06) 0%, transparent 60%);
+      background: linear-gradient(135deg, rgba(79,142,247,.06) 0%, transparent 65%);
       opacity: 0;
       transition: opacity .3s;
+      pointer-events: none;
     }
     .project-card:hover {
       border-color: var(--accent);
       transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+      box-shadow: 0 12px 35px rgba(0,0,0,.45);
     }
     .project-card:hover::before { opacity: 1; }
     .project-card__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
     .project-card__icon {
-      width: 40px; height: 40px;
-      border-radius: 8px;
+      width: 42px; height: 42px;
+      border-radius: 9px;
       background: var(--accent-lo);
-      border: 1px solid rgba(79,142,247,.25);
+      border: 1px solid rgba(79,142,247,.3);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       flex-shrink: 0;
+    }
+    .project-card__actions {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
     }
     .project-card__link {
       color: var(--muted);
       font-size: .8rem;
+      font-family: var(--font-mono);
       display: flex;
       align-items: center;
       gap: .3rem;
-      transition: color .2s;
+      padding: .25rem .6rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      transition: color .2s, border-color .2s, background .2s;
     }
-    .project-card__link:hover { color: var(--accent); }
+    .project-card__link:hover {
+      color: var(--accent-hi);
+      border-color: var(--accent);
+      background: rgba(79,142,247,.08);
+    }
+    .project-card__link--demo {
+      color: #7dd3a8;
+      border-color: rgba(125,211,168,.3);
+      background: rgba(40,200,64,.06);
+    }
+    .project-card__link--demo:hover {
+      color: #9bf0c3;
+      border-color: #7dd3a8;
+      background: rgba(40,200,64,.12);
+    }
     .project-card__title {
       font-family: var(--font-display);
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -.01em;
+      line-height: 1.35;
     }
     .project-card__desc {
-      font-size: .9rem;
+      font-size: .885rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.62;
       flex: 1;
     }
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: .4rem;
+      margin-top: auto;
     }
     .tag {
-      padding: .2rem .65rem;
+      padding: .2rem .6rem;
       background: var(--tag-bg);
       color: var(--tag-txt);
       border-radius: 4px;
       font-family: var(--font-mono);
       font-size: .72rem;
-      border: 1px solid rgba(79,142,247,.15);
+      border: 1px solid rgba(79,142,247,.16);
+    }
+
+    /* ── Secondary projects ── */
+    .secondary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1.5rem;
+    }
+    .secondary-card {
+      background: rgba(18,24,43,.65);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .secondary-card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-2px);
+    }
+    .secondary-card__title {
+      font-family: var(--font-display);
+      font-size: .98rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .secondary-card__desc {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.5;
+      flex: 1;
     }
 
     /* ── Skills section ──────────────────────────────────────── */
@@ -417,7 +485,9 @@
       border: 1px solid var(--border);
       border-radius: var(--r);
       padding: 1.5rem;
+      transition: border-color .2s;
     }
+    .skill-group:hover { border-color: var(--border-focus); }
     .skill-group__title {
       font-family: var(--font-mono);
       font-size: .75rem;
@@ -429,7 +499,7 @@
     .skill-list { display: flex; flex-wrap: wrap; gap: .45rem; }
 
     /* ── Timeline ────────────────────────────────────────────── */
-    .timeline { position: relative; padding-left: 1.75rem; }
+    .timeline { position: relative; padding-left: 1.85rem; }
     .timeline::before {
       content: '';
       position: absolute;
@@ -445,7 +515,7 @@
     .timeline-item::before {
       content: '';
       position: absolute;
-      left: -1.75rem; top: 6px;
+      left: -1.85rem; top: 7px;
       transform: translateX(-4px);
       width: 9px; height: 9px;
       border-radius: 50%;
@@ -456,7 +526,7 @@
     .timeline-item__date {
       font-family: var(--font-mono);
       font-size: .75rem;
-      color: var(--muted);
+      color: var(--accent-hi);
       margin-bottom: .35rem;
     }
     .timeline-item__title {
@@ -466,9 +536,9 @@
       margin-bottom: .4rem;
     }
     .timeline-item__body {
-      font-size: .9rem;
+      font-size: .89rem;
       color: var(--muted);
-      line-height: 1.6;
+      line-height: 1.62;
     }
 
     /* ── Contact ─────────────────────────────────────────────── */
@@ -476,7 +546,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: clamp(2.5rem, 5vw, 4rem);
+      padding: clamp(2.5rem, 5vw, 3.75rem);
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 2rem;
@@ -490,7 +560,8 @@
       right: -80px; top: -80px;
       width: 280px; height: 280px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(79,142,247,.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(79,142,247,.14) 0%, transparent 70%);
+      pointer-events: none;
     }
     .contact-band__title {
       font-family: var(--font-display);
@@ -499,7 +570,7 @@
       letter-spacing: -.02em;
       margin-bottom: .75rem;
     }
-    .contact-band__sub { color: var(--muted); font-size: .97rem; }
+    .contact-band__sub { color: var(--muted); font-size: .97rem; max-width: 52ch; }
     .contact-links {
       display: flex;
       flex-direction: column;
@@ -511,24 +582,24 @@
     .contact-link {
       display: inline-flex;
       align-items: center;
-      gap: .5rem;
-      padding: .6rem 1.25rem;
+      gap: .55rem;
+      padding: .65rem 1.25rem;
       border-radius: 8px;
       border: 1px solid var(--border);
       font-size: .875rem;
       font-weight: 500;
       color: var(--text);
-      transition: border-color .2s, transform .15s;
+      transition: border-color .2s, transform .15s, background .2s;
       white-space: nowrap;
+      background: rgba(11,15,26,.4);
     }
-    .contact-link:hover { border-color: var(--accent); transform: translateX(2px); }
+    .contact-link:hover { border-color: var(--accent); background: rgba(79,142,247,.08); transform: translateX(3px); }
     .contact-link svg { flex-shrink: 0; }
 
     /* ── Footer ──────────────────────────────────────────────── */
     footer {
       padding: 2.5rem 0;
       border-top: 1px solid var(--border);
-      text-align: center;
     }
     footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .footer__copy { font-size: .8rem; color: var(--muted); font-family: var(--font-mono); }
@@ -537,9 +608,9 @@
     .footer__links a:hover { color: var(--text); }
 
     /* ── Responsive ─────────────────────────────────────────── */
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; padding-bottom: 3rem; }
-      .hero__panel { display: none; }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 90px; padding-bottom: 2.5rem; gap: 2.5rem; }
+      .hero__panel { order: -1; }
       .nav__links { display: none; }
       .contact-band { grid-template-columns: 1fr; }
       .contact-links { flex-direction: row; flex-wrap: wrap; }
@@ -549,7 +620,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ── Nav ── -->
+  <!-- ── Navigation ── -->
   <header class="nav" id="nav">
     <div class="nav__inner">
       <a class="nav__brand" href="#" aria-label="Atharva Sathaye — home">
@@ -563,35 +634,35 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav__right">
-        <a class="btn--nav" href="Atharva_Sathaye_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
-        <a class="btn--nav" href="https://github.com/atharvasathaye" target="_blank" rel="noopener" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">GitHub ↗</a>
+        <a class="btn--nav" href="Atharva_Sathaye_Resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
+        <a class="btn--nav" href="https://github.com/atharvasathaye" target="_blank" rel="noopener" style="background:var(--surface);border:1px solid var(--border);color:var(--text);">GitHub &nearr;</a>
       </div>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- ── Hero ── -->
+    <!-- ── Hero Section ── -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__copy">
         <p class="eyebrow reveal" style="--i:0">
           <span class="eyebrow__dot" aria-hidden="true"></span>
-          MS Information Management · UIUC · 2026
+          MS Information Management &middot; UIUC &middot; Data &amp; Analytics
         </p>
         <h1 class="hero__title reveal" id="hero-title" style="--i:1">
-          I turn messy data into<br>
-          <em>measured answers.</em>
+          Turning complex data into<br>
+          <em>reliable decisions.</em>
         </h1>
         <p class="hero__lede reveal" style="--i:2">
-          Data Analyst with 2.5 years at Accenture across automotive operations and healthcare insurance, plus independent analytics work. I work in SQL, Python, and Power BI, turning ambiguous business questions into answers through funnel, retention, and experiment analysis.
+          Data Analyst and Analytics Engineer with 2.5 years of industry experience at Accenture across automotive operations and healthcare domains, plus graduate work at UIUC. I engineer automated data pipelines, architect dimensional star schemas in dbt and BigQuery, and deliver decision-grade dashboards and quantitative models in SQL, Python, and Power BI.
         </p>
         <div class="hero__cta reveal" style="--i:3">
           <a class="btn--primary" href="#projects">View Projects</a>
-          <a class="btn--ghost" href="Atharva_Sathaye_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+          <a class="btn--ghost" href="Atharva_Sathaye_Resume.pdf" target="_blank" rel="noopener">Resume &darr;</a>
         </div>
         <div class="hero__meta reveal" style="--i:4">
           <span class="hero__stat"><span>2.5 yrs</span> industry experience</span>
-          <span class="hero__stat"><span>SQL, Python, Power BI</span> primary stack</span>
+          <span class="hero__stat"><span>SQL &bull; Python &bull; dbt &bull; Power BI</span> stack</span>
           <span class="hero__stat"><span>Open</span> to opportunities</span>
         </div>
       </div>
@@ -600,35 +671,35 @@
         <div class="card-terminal reveal" style="--i:2">
           <div class="card-terminal__bar">
             <span class="card-terminal__dots"><i></i><i></i><i></i></span>
-            <span class="card-terminal__label">atharva@uiuc ~ pipeline.py</span>
+            <span class="card-terminal__label">pipeline_exec.py</span>
           </div>
           <div class="card-terminal__body">
             <div><span class="c-prompt">$</span> python pipeline.py --source fred,nyfed</div>
-            <div style="height:.5rem"></div>
-            <div><span class="c-key">→</span> <span class="c-string">Fetching CPI indices…</span>  <span style="color:#28c840">done</span></div>
-            <div><span class="c-key">→</span> <span class="c-string">Fetching GSCPI data…</span>   <span style="color:#28c840">done</span></div>
-            <div><span class="c-key">→</span> Merging &amp; aligning on date</div>
-            <div><span class="c-key">→</span> Running Granger causality test</div>
-            <div style="height:.5rem"></div>
-            <div><span class="c-key">p-value</span>: <span class="c-num">0.0038</span>  <span style="color:#28c840">✓ significant</span></div>
-            <div><span class="c-key">lag</span>:     <span class="c-num">3</span> months</div>
-            <div><span class="c-key">model</span>:   <span class="c-string">VAR(3)</span></div>
-            <div style="height:.5rem"></div>
+            <div style="height:.4rem"></div>
+            <div><span class="c-key">&rarr;</span> <span class="c-string">Ingesting CPI sub-indices &hellip;</span>  <span style="color:#28c840">done</span></div>
+            <div><span class="c-key">&rarr;</span> <span class="c-string">Ingesting NY Fed GSCPI index &hellip;</span> <span style="color:#28c840">done</span></div>
+            <div><span class="c-key">&rarr;</span> Stationarity tests (ADF): stationary at diff(1)</div>
+            <div><span class="c-key">&rarr;</span> Granger causality test (12 lags):</div>
+            <div style="height:.4rem"></div>
+            <div><span class="c-key">p-value</span>: <span class="c-num">0.0038</span>  <span style="color:#28c840">&check; statistically significant</span></div>
+            <div><span class="c-key">optimal_lag</span>: <span class="c-num">3</span> months</div>
+            <div><span class="c-key">forecast_model</span>: <span class="c-string">VAR(3)</span></div>
+            <div style="height:.4rem"></div>
             <div><span class="c-prompt">$</span> <span class="c-cursor"></span></div>
           </div>
         </div>
         <div class="card-stat reveal" style="--i:3">
           <div class="stat">
-            <span class="stat__num">0.87</span>
-            <span class="stat__label">F1 prediction accuracy</span>
+            <span class="stat__num">598K+</span>
+            <span class="stat__label">CFPB complaints benchmarked</span>
           </div>
           <div class="stat">
-            <span class="stat__num">99.7%</span>
-            <span class="stat__label">deepfake recall (VeriStream)</span>
+            <span class="stat__num">37</span>
+            <span class="stat__label">dbt models &amp; tests verified</span>
           </div>
           <div class="stat">
-            <span class="stat__num">300MB</span>
-            <span class="stat__label">cache removed from repos</span>
+            <span class="stat__num">99.8%</span>
+            <span class="stat__label">reconciliation match rate</span>
           </div>
         </div>
       </div>
@@ -636,180 +707,260 @@
 
     <div class="divider"></div>
 
-    <!-- ── Projects ── -->
+    <!-- ── Featured Projects ── -->
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section__head reveal" style="--i:0">
-          <p class="section__kicker">Work</p>
-          <h2 class="section__title" id="projects-title">Selected Projects</h2>
-          <p class="section__sub">End-to-end builds — from raw data ingestion to deployed dashboards and APIs.</p>
+          <p class="section__kicker">Portfolio</p>
+          <h2 class="section__title" id="projects-title">Featured Projects</h2>
+          <p class="section__sub">Production-grade analytics pipelines, dimensional data models, cross-system reconciliation, and executive dashboards.</p>
         </div>
 
         <div class="projects-grid">
 
+          <!-- 1. Warehouse Operations -->
           <article class="project-card reveal" style="--i:1">
             <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#128200;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/ecommerce-growth-analytics" target="_blank" rel="noopener">GitHub ↗</a>
+              <span class="project-card__icon" aria-hidden="true">&#128230;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/warehouse-ops-analytics" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
             </div>
-            <h3 class="project-card__title">E-Commerce Growth Analytics</h3>
+            <h3 class="project-card__title">Warehouse Operations &amp; Reconciliation Platform</h3>
             <p class="project-card__desc">
-              Modeled GA4 event data into a dbt star schema in BigQuery under 37 tests. Trained a gradient boosting churn model at 0.784 AUC with SHAP attribution. Sized $83K monthly revenue at risk through cohort retention and RFM segmentation. Designed a powered A/B test and measured a layout change worth $24K per month using difference-in-differences.
+              End-to-end operational analytics platform integrating warehouse fulfillment (WMS), carrier tracking (TMS), and ERP item master catalogs. Implements automated cross-system reconciliation rules (timestamp anomalies, order status discrepancies), calculates operational KPIs (inventory turns, fill rates, dispatch cycle time), and feeds an executive Power BI star schema model.
+            </p>
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Pytest</span>
+            </div>
+          </article>
+
+          <!-- 2. Podcast Ad Analytics -->
+          <article class="project-card reveal" style="--i:2">
+            <div class="project-card__header">
+              <span class="project-card__icon" aria-hidden="true">&#127897;&#65039;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/podcast-ad-analytics" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3 class="project-card__title">Podcast Ad Marketplace Analytics Pipeline</h3>
+            <p class="project-card__desc">
+              Analytics engineering pipeline modeled on two-sided marketplace transaction dynamics. Extracts creator and show metadata via the iTunes Search API, generates synthetic listener and impression event streams, models dimensional tables in dbt on Google BigQuery, and automates daily CI/CD pipeline runs with data quality test assertions.
+            </p>
+            <div class="tags">
+              <span class="tag">dbt</span>
+              <span class="tag">BigQuery</span>
+              <span class="tag">Python</span>
+              <span class="tag">Dimensional Modeling</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Looker Studio</span>
+            </div>
+          </article>
+
+          <!-- 3. Supply Chain -->
+          <article class="project-card reveal" style="--i:3">
+            <div class="project-card__header">
+              <span class="project-card__icon" aria-hidden="true">&#128200;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/Supply-chain" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3 class="project-card__title">Supply Chain Pressure &amp; Inflation Forecasting</h3>
+            <p class="project-card__desc">
+              Quantitative time-series pipeline examining the lead-lag relationship between the NY Fed Global Supply Chain Pressure Index (GSCPI) and US Consumer Price Index (CPI) inflation. Features stationarity tests (ADF), Granger causality validation across 12 lags (p &lt; 0.001), Vector Autoregression (VAR) 12-month forecasting, and a Streamlit dashboard with automated monthly GitHub Actions data refreshes.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">statsmodels</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">FRED API</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </article>
+
+          <!-- 4. Banking Benchmark -->
+          <article class="project-card reveal" style="--i:1">
+            <div class="project-card__header">
+              <span class="project-card__icon" aria-hidden="true">&#127979;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link project-card__link--demo" href="https://atharvasathaye.github.io/banking-benchmark/" target="_blank" rel="noopener">Live Demo &nearr;</a>
+                <a class="project-card__link" href="https://github.com/atharvasathaye/banking-benchmark" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3 class="project-card__title">Digital Banking Competitive Benchmark</h3>
+            <p class="project-card__desc">
+              Competitive intelligence benchmark analyzing 598,000+ CFPB consumer complaints and 2M+ mobile app store ratings across six major US financial institutions (BofA, Chase, Wells Fargo, PNC, Fifth Third, Truist). Normalized by deposit base, scores competitive gaps on a RICE framework, and deploys an interactive analytics dashboard to GitHub Pages with automated monthly ingestion.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">NLP</span>
+              <span class="tag">CFPB API</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">GitHub Pages</span>
+              <span class="tag">RICE Framework</span>
+            </div>
+          </article>
+
+          <!-- 5. E-Commerce Growth Analytics -->
+          <article class="project-card reveal" style="--i:2">
+            <div class="project-card__header">
+              <span class="project-card__icon" aria-hidden="true">&#128722;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/ecom-growth-analytics" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3 class="project-card__title">E-Commerce Growth &amp; Experimentation Analytics</h3>
+            <p class="project-card__desc">
+              Analytics engineering framework for customer journey and A/B experimentation using real Google Analytics 4 (GA4) event data. Features dbt models for funnel and cohort retention alongside a Python statistical library with 18 passing unit tests covering two-proportion z-tests, Welch's t-test, Mann-Whitney U, Benjamini-Hochberg FDR correction, and Difference-in-Differences estimation.
             </p>
             <div class="tags">
               <span class="tag">SQL</span>
               <span class="tag">BigQuery</span>
               <span class="tag">dbt</span>
               <span class="tag">Python</span>
-              <span class="tag">Looker Studio</span>
-              <span class="tag">A/B testing</span>
+              <span class="tag">SciPy</span>
+              <span class="tag">A/B Testing</span>
+              <span class="tag">Pytest</span>
             </div>
           </article>
 
-          <article class="project-card reveal" style="--i:2">
-            <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#127970;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/digital-banking-benchmark" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <h3 class="project-card__title">Digital Banking Competitive Benchmark</h3>
-            <p class="project-card__desc">
-              Analyzed 598,000+ CFPB complaints and 2M+ app store ratings across 6 US banks, normalized by deposit base. Found the three largest banks carry 172K&ndash;183K complaints each against 15K&ndash;32K for peers. Scored competitive gaps on RICE and surfaced priority improvement areas.
-            </p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">CFPB API</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Git</span>
-            </div>
-          </article>
-
+          <!-- 6. Securitization Auto Finance -->
           <article class="project-card reveal" style="--i:3">
             <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#127973;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/ABR_Healthcare_Client" target="_blank" rel="noopener">GitHub ↗</a>
+              <span class="project-card__icon" aria-hidden="true">&#128663;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/auto-finance-dashboard" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
             </div>
-            <h3 class="project-card__title">Healthcare Billing Chatbot</h3>
+            <h3 class="project-card__title">Securitization Auto Finance Pipeline &amp; Reconciliation</h3>
             <p class="project-card__desc">
-              AI billing assistant with RAG retrieval over insurance policy documents, built for a real client and presented to the CEO and executive team. Reduced hallucination rates 40% against a held-out question set. Bilingual (EN/ES) with PHI/PII guardrails and Azure deployment.
-            </p>
-            <div class="tags">
-              <span class="tag">FastAPI</span>
-              <span class="tag">OpenAI</span>
-              <span class="tag">RAG</span>
-              <span class="tag">Azure</span>
-              <span class="tag">LangChain</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" style="--i:1">
-            <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#128202;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/Supply-chain" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <h3 class="project-card__title">Supply Chain Inflation Forecasting</h3>
-            <p class="project-card__desc">
-              Live pipeline pulling FRED CPI sub-indices and NY Fed GSCPI. Granger causality tests across 12 lags with significant results at p &lt; 0.0001. VAR(p) model forecasts inflation 12 months ahead. Deployed as a public Streamlit dashboard with monthly GitHub Actions refresh.
+              Securitization data ingestion pipeline and reconciliation engine processing SEC EDGAR ABS-EE loan-level disclosures. Normalizes subprime auto loan datasets into SQLite, validates cross-field balance and payment discrepancies, and models loan performance and delinquency metrics for Power BI portfolio analysis with automated validation tests.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
-              <span class="tag">Streamlit</span>
-              <span class="tag">statsmodels</span>
-              <span class="tag">FRED API</span>
-              <span class="tag">GitHub Actions</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" style="--i:2">
-            <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#127891;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/Student-Career-dashboard" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <h3 class="project-card__title">Career Insights Dashboard</h3>
-            <p class="project-card__desc">
-              Star schema data warehouse tracking UIUC graduate employment outcomes. SQL ETL pipeline feeding Tableau dashboards. Recognized by faculty and recommended to the university career center.
-            </p>
-            <div class="tags">
-              <span class="tag">SQL</span>
-              <span class="tag">Tableau</span>
-              <span class="tag">Star Schema</span>
-              <span class="tag">ETL</span>
-            </div>
-          </article>
-
-          <article class="project-card reveal" style="--i:3">
-            <div class="project-card__header">
-              <span class="project-card__icon" aria-hidden="true">&#127909;</span>
-              <a class="project-card__link" href="https://github.com/atharvasathaye/Cozad" target="_blank" rel="noopener">GitHub ↗</a>
-            </div>
-            <h3 class="project-card__title">VeriStream AI</h3>
-            <p class="project-card__desc">
-              Video verification API for deepfake detection built for UIUC's COZAD New Venture Challenge. Runs HuggingFace frame-level classifiers, Laplacian blur gating, face detection, and ffprobe metadata inspection to produce a JSON risk report with trust score and frame timeline.
-            </p>
-            <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">PyTorch</span>
-              <span class="tag">HuggingFace</span>
-              <span class="tag">OpenCV</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">SEC EDGAR</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Financial Analytics</span>
             </div>
           </article>
 
         </div>
+
+        <!-- ── Additional Technical Work ── -->
+        <div style="margin-top: 3.5rem;">
+          <h3 class="section__title reveal" style="font-size:1.3rem;margin-bottom:1rem;--i:0">Additional Technical Projects</h3>
+          <div class="secondary-grid reveal" style="--i:1">
+            <div class="secondary-card">
+              <div class="secondary-card__title">
+                Student Career Insights Dashboard
+                <a href="https://github.com/atharvasathaye/Student-Career-dashboard" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
+              </div>
+              <p class="secondary-card__desc">Star schema data warehouse tracking UIUC graduate employment outcomes with SQL ETL pipeline feeding Tableau dashboards.</p>
+              <div class="tags"><span class="tag">SQL</span><span class="tag">Tableau</span><span class="tag">Star Schema</span></div>
+            </div>
+
+            <div class="secondary-card">
+              <div class="secondary-card__title">
+                VeriStream AI
+                <a href="https://github.com/atharvasathaye/Cozad" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
+              </div>
+              <p class="secondary-card__desc">Video verification and deepfake detection API built for UIUC Cozad Challenge using frame analysis, Laplacian blur gating, and FastAPI.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Computer Vision</span></div>
+            </div>
+
+            <div class="secondary-card">
+              <div class="secondary-card__title">
+                Differential Privacy Implementation
+                <a href="https://github.com/atharvasathaye/HCD_Differential_Privacy" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
+              </div>
+              <p class="secondary-card__desc">Epsilon-delta differential privacy mechanisms applied to empirical datasets with privacy-utility trade-off evaluations.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Data Privacy</span></div>
+            </div>
+
+            <div class="secondary-card">
+              <div class="secondary-card__title">
+                AI Sprint Workflow Audit Toolkit
+                <a href="https://github.com/atharvasathaye/ai-workflow-audit-toolkit" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
+              </div>
+              <p class="secondary-card__desc">Productivity auditing toolkit and MCP server for tracking velocity, code churn, and test impact in AI-assisted developer workflows.</p>
+              <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Developer Productivity</span></div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <div class="divider"></div>
 
-    <!-- ── Skills ── -->
+    <!-- ── Skills Section ── -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
         <div class="section__head reveal" style="--i:0">
           <p class="section__kicker">Toolkit</p>
-          <h2 class="section__title" id="skills-title">Skills &amp; Stack</h2>
+          <h2 class="section__title" id="skills-title">Skills &amp; Technology Stack</h2>
+          <p class="section__sub">Core tools and methodologies applied across production data pipelines and analytical modeling.</p>
         </div>
         <div class="skills-grid">
           <div class="skill-group reveal" style="--i:1">
-            <p class="skill-group__title">Languages</p>
+            <p class="skill-group__title">Analytics Engineering &amp; SQL</p>
             <div class="skill-list">
-              <span class="tag">Python</span>
-              <span class="tag">R</span>
-              <span class="tag">SQL</span>
-              <span class="tag">JavaScript</span>
-              <span class="tag">HTML / CSS</span>
-              <span class="tag">Bash</span>
+              <span class="tag">SQL (Window / CTEs)</span>
+              <span class="tag">dbt</span>
+              <span class="tag">Google BigQuery</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Star Schema Modeling</span>
+              <span class="tag">ETL / ELT Pipelines</span>
+              <span class="tag">Data Reconciliation</span>
             </div>
           </div>
           <div class="skill-group reveal" style="--i:2">
-            <p class="skill-group__title">ML & Data</p>
+            <p class="skill-group__title">Programming &amp; Analysis</p>
             <div class="skill-list">
-              <span class="tag">scikit-learn</span>
-              <span class="tag">PyTorch</span>
-              <span class="tag">HuggingFace</span>
-              <span class="tag">pandas</span>
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
               <span class="tag">NumPy</span>
+              <span class="tag">SciPy</span>
               <span class="tag">statsmodels</span>
+              <span class="tag">R</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Bash</span>
+              <span class="tag">Pytest</span>
             </div>
           </div>
           <div class="skill-group reveal" style="--i:3">
-            <p class="skill-group__title">Visualization</p>
+            <p class="skill-group__title">BI &amp; Visualization</p>
             <div class="skill-list">
-              <span class="tag">Tableau</span>
               <span class="tag">Power BI</span>
+              <span class="tag">DAX</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Looker Studio</span>
               <span class="tag">Plotly</span>
               <span class="tag">Altair</span>
-              <span class="tag">Seaborn</span>
-              <span class="tag">Streamlit</span>
             </div>
           </div>
-          <div class="skill-group reveal" style="--i:1">
-            <p class="skill-group__title">Backend & Cloud</p>
+          <div class="skill-group reveal" style="--i:4">
+            <p class="skill-group__title">Statistics &amp; Infrastructure</p>
             <div class="skill-list">
-              <span class="tag">FastAPI</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">Azure</span>
-              <span class="tag">Git</span>
-              <span class="tag">Docker</span>
+              <span class="tag">A/B Testing</span>
+              <span class="tag">Hypothesis Testing</span>
+              <span class="tag">Diff-in-Differences</span>
+              <span class="tag">Time-Series (VAR)</span>
               <span class="tag">GitHub Actions</span>
+              <span class="tag">Git / GitHub</span>
+              <span class="tag">Docker</span>
+              <span class="tag">FastAPI</span>
             </div>
           </div>
         </div>
@@ -824,28 +975,33 @@
         <div class="section__head reveal" style="--i:0">
           <p class="section__kicker">Background</p>
           <h2 class="section__title" id="exp-title">Education &amp; Experience</h2>
-          <p class="section__sub">Graduate-level coursework in data engineering, HCI, and statistical modeling, alongside applied project work.</p>
+          <p class="section__sub">Industry analytics experience at Accenture combined with graduate-level data engineering, warehousing, and quantitative analysis at UIUC.</p>
         </div>
         <div class="timeline reveal" style="--i:1">
           <div class="timeline-item">
-            <p class="timeline-item__date">2024 – 2025</p>
-            <h3 class="timeline-item__title">MS Information Management — UIUC</h3>
-            <p class="timeline-item__body">Coursework in data warehousing, HCI, statistical analysis, information modeling, and data visualization. GPA focus on applied project delivery.</p>
+            <p class="timeline-item__date">2024 &ndash; 2026</p>
+            <h3 class="timeline-item__title">MS Information Management &mdash; UIUC</h3>
+            <p class="timeline-item__body">Specializing in data warehousing, analytics engineering, statistical modeling, information architecture, and relational database design. Delivered end-to-end data pipelines and analytical platforms across all coursework.</p>
+          </div>
+          <div class="timeline-item">
+            <p class="timeline-item__date">2021 &ndash; 2024</p>
+            <h3 class="timeline-item__title">Data Analyst &mdash; Accenture</h3>
+            <p class="timeline-item__body">2.5 years delivering operational reporting, SQL data transformations, and cross-functional performance dashboards across automotive operations and healthcare domains. Built automated reconciliation procedures and streamlined reporting workflows.</p>
           </div>
           <div class="timeline-item">
             <p class="timeline-item__date">2024</p>
-            <h3 class="timeline-item__title">Applied Business Research — Healthcare Client</h3>
-            <p class="timeline-item__body">Team of 5 building an AI-powered billing assistant and mock patient portal. Delivered bilingual chatbot with RAG retrieval, PHI guardrails, and Azure deployment.</p>
+            <h3 class="timeline-item__title">Applied Business Research &mdash; Healthcare Billing</h3>
+            <p class="timeline-item__body">Led analytics and data architecture for an AI-powered billing assistant and patient portal. Built retrieval over complex insurance policy documents with PHI/PII guardrails, evaluating performance and presenting to executive leadership.</p>
           </div>
           <div class="timeline-item">
-            <p class="timeline-item__date">2023 – 2024</p>
-            <h3 class="timeline-item__title">COZAD New Venture Challenge — UIUC</h3>
-            <p class="timeline-item__body">Built VeriStream AI, a deepfake detection API, as part of UIUC's premier startup competition. Designed full architecture, ML pipeline, and Streamlit dashboard.</p>
+            <p class="timeline-item__date">2023 &ndash; 2024</p>
+            <h3 class="timeline-item__title">Cozad New Venture Challenge &mdash; UIUC</h3>
+            <p class="timeline-item__body">Built VeriStream AI, a video verification API for deepfake detection, as part of UIUC's premier startup competition. Designed pipeline architecture, ML inference services, and interactive demo dashboards.</p>
           </div>
           <div class="timeline-item">
             <p class="timeline-item__date">2023</p>
-            <h3 class="timeline-item__title">Haptics Research — UIUC</h3>
-            <p class="timeline-item__body">Research assistant on cross-modal music experience for Deaf and Hard of Hearing users. Contributed to music transcription experiments and wearable haptics prototyping.</p>
+            <h3 class="timeline-item__title">Accessibility Research Assistant &mdash; UIUC</h3>
+            <p class="timeline-item__body">Research assistant exploring cross-modal music accessibility for Deaf and Hard of Hearing users, contributing to transcription algorithms and experimental evaluation.</p>
           </div>
         </div>
       </div>
@@ -858,8 +1014,8 @@
       <div class="container">
         <div class="contact-band reveal" style="--i:0">
           <div>
-            <h2 class="contact-band__title" id="contact-title">Let's build something together.</h2>
-            <p class="contact-band__sub">Open to full-time roles in data science, ML engineering, and analytics. Based in Champaign, IL — open to relocation.</p>
+            <h2 class="contact-band__title" id="contact-title">Let's connect.</h2>
+            <p class="contact-band__sub">Open to full-time roles in Data Analytics, Business Intelligence, Analytics Engineering, and Data Engineering. Based in Champaign, IL &mdash; open to relocation and remote opportunities.</p>
           </div>
           <div class="contact-links">
             <a class="contact-link" href="mailto:sathaye3@illinois.edu">
@@ -868,11 +1024,11 @@
             </a>
             <a class="contact-link" href="https://linkedin.com/in/atharvasathaye" target="_blank" rel="noopener">
               <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              LinkedIn ↗
+              LinkedIn &nearr;
             </a>
             <a class="contact-link" href="https://github.com/atharvasathaye" target="_blank" rel="noopener">
               <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-              GitHub ↗
+              GitHub &nearr;
             </a>
           </div>
         </div>
@@ -883,7 +1039,7 @@
   <!-- ── Footer ── -->
   <footer>
     <div class="container">
-      <p class="footer__copy">© 2026 Atharva Sathaye</p>
+      <p class="footer__copy">&copy; 2026 Atharva Sathaye. Built with precision and hosted on GitHub Pages.</p>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://github.com/atharvasathaye" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/atharvasathaye" target="_blank" rel="noopener">LinkedIn</a>
@@ -911,7 +1067,7 @@
           if (link) link.style.color = 'var(--text)';
         }
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.35 });
     sections.forEach(s => io.observe(s));
   </script>
 </body>
