@@ -12,3 +12,8 @@ __pycache__/
 .DS_Store
 
 Gemfile.lock
+# Jekyll build output
+_site/
+.jekyll-cache/
+.env
+venv/
