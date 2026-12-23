@@ -1,10 +1,8 @@
-# Online Curriculum Vitae and Portfolio
+# atharvasathaye.github.io
 
-This repository hosts a Jekyll-based personal website and portfolio for showcasing interactive data visualizations, analytics projects, and technical publications.
+Source for my portfolio site, [atharvasathaye.github.io](https://atharvasathaye.github.io). It is a Jekyll site on GitHub Pages, built from a portfolio theme.
 
-## Repository Setup and Usage
-
-### Dependencies and Local Execution
+## Running it locally
 
 1. Clone or download the repository.
 2. Ensure Ruby and Bundler are installed on the local environment.
@@ -21,17 +19,17 @@ This repository hosts a Jekyll-based personal website and portfolio for showcasi
    bundle exec jekyll serve -l
    ```
 
-## Configuration Overview
+## Where things live
 
 - `_config.yml`: Global site configuration including title, metadata, base URL, and build exclusions.
-- `pages/about.md`: Introduction content and primary background details.
-- `_data/`: Data definitions for skill sets (`programming-skills.yml`, `other-skills.yml`) and timeline events (`timeline.yml`).
+- `index.html`: the single-page home: projects, skills, experience and contact.
+- `pages/about.md`: experience, education and tools.
+- `_data/social-media.yml`: icons for the social links in the footer.
 - `_projects/`: Markdown documents defining individual project pages and embedded interactive visualizations.
 - `pages/projects.html`: Integration page mapping both local site pages and external GitHub repository links.
-- `python_notebooks/`: Repository directory for standalone Jupyter notebooks and exploratory analysis code.
 - `assets/json/` & `assets/pngs/`: Storage locations for Vega-Lite JSON chart schemas and static image assets.
 
-## Integration Details
+## Charts
 
 - **Vega-Lite Integration**: Custom Jekyll plugins and client-side scripts located in `_plugins/` and `assets/js/` enable rendering of dynamic Vega-Lite chart schemas using HTML custom elements (`<vegachart>`).
 - **Jekyll Structure**: Built on portfolio layout patterns using modular Jekyll layouts (`_layouts/`) and include templates (`_includes/`).
