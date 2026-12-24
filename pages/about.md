@@ -22,4 +22,4 @@ I am **{{ site.author.name }}**, a data analyst with an M.S. in Information Mana
 
 SQL, Python (pandas, statsmodels, scikit-learn), dbt, BigQuery, DuckDB, Power BI, Looker Studio, Streamlit, GitHub Actions.
 
-The [projects page](/projects/) and my [GitHub profile](https://github.com/atharvasathaye) have the work itself.
+The [home page](/#projects) and my [GitHub profile](https://github.com/atharvasathaye) have the work itself.
