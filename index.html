@@ -654,7 +654,7 @@
           <em>reliable decisions.</em>
         </h1>
         <p class="hero__lede reveal" style="--i:2">
-          Data Analyst and Analytics Engineer with 2.5 years of industry experience at Accenture across automotive operations and healthcare domains, plus graduate work at UIUC. I engineer automated data pipelines, architect dimensional star schemas in dbt and BigQuery, and deliver decision-grade dashboards and quantitative models in SQL, Python, and Power BI.
+          Data Analyst and Analytics Engineer with 2.5 years of industry experience at Accenture across automotive operations and healthcare domains, plus graduate work at UIUC. I build data pipelines, dimensional models in dbt and BigQuery, and the dashboards and statistical checks that sit on top of them, mostly in SQL, Python and Power BI.
         </p>
         <div class="hero__cta reveal" style="--i:3">
           <a class="btn--primary" href="#projects">View Projects</a>
@@ -671,35 +671,34 @@
         <div class="card-terminal reveal" style="--i:2">
           <div class="card-terminal__bar">
             <span class="card-terminal__dots"><i></i><i></i><i></i></span>
-            <span class="card-terminal__label">pipeline_exec.py</span>
+            <span class="card-terminal__label">supply-chain</span>
           </div>
           <div class="card-terminal__body">
-            <div><span class="c-prompt">$</span> python pipeline.py --source fred,nyfed</div>
+            <div><span class="c-prompt">$</span> python data_pipeline.py</div>
+            <div><span class="c-key">&rarr;</span> <span class="c-string">6 CPI series from FRED, GSCPI from the NY Fed</span></div>
+            <div><span class="c-key">&rarr;</span> <span class="c-string">saved 323 rows</span> <span style="color:#28c840">done</span></div>
             <div style="height:.4rem"></div>
-            <div><span class="c-key">&rarr;</span> <span class="c-string">Ingesting CPI sub-indices &hellip;</span>  <span style="color:#28c840">done</span></div>
-            <div><span class="c-key">&rarr;</span> <span class="c-string">Ingesting NY Fed GSCPI index &hellip;</span> <span style="color:#28c840">done</span></div>
-            <div><span class="c-key">&rarr;</span> Stationarity tests (ADF): stationary at diff(1)</div>
-            <div><span class="c-key">&rarr;</span> Granger causality test (12 lags):</div>
-            <div style="height:.4rem"></div>
-            <div><span class="c-key">p-value</span>: <span class="c-num">0.0038</span>  <span style="color:#28c840">&check; statistically significant</span></div>
-            <div><span class="c-key">optimal_lag</span>: <span class="c-num">3</span> months</div>
-            <div><span class="c-key">forecast_model</span>: <span class="c-string">VAR(3)</span></div>
+            <div><span class="c-prompt">$</span> python statistical_analysis.py</div>
+            <div><span class="c-key">adf_p</span>: CPI <span class="c-num">0.033</span>, GSCPI <span class="c-num">0.004</span></div>
+            <div><span class="c-key">granger</span>: significant at <span class="c-num">12</span> of 12 lags</div>
+            <div><span class="c-key">peak_corr</span>: r = <span class="c-num">0.62</span> at <span class="c-num">10</span> months</div>
+            <div><span class="c-key">forecast</span>: <span class="c-string">VAR on differences, 12 months</span></div>
             <div style="height:.4rem"></div>
             <div><span class="c-prompt">$</span> <span class="c-cursor"></span></div>
           </div>
         </div>
         <div class="card-stat reveal" style="--i:3">
           <div class="stat">
-            <span class="stat__num">598K+</span>
-            <span class="stat__label">CFPB complaints benchmarked</span>
+            <span class="stat__num">251.6M</span>
+            <span class="stat__label">NYC ride-hail trips analyzed</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">381K</span>
+            <span class="stat__label">CFPB complaints since 2020</span>
           </div>
           <div class="stat">
             <span class="stat__num">37</span>
-            <span class="stat__label">dbt models &amp; tests verified</span>
-          </div>
-          <div class="stat">
-            <span class="stat__num">99.8%</span>
-            <span class="stat__label">reconciliation match rate</span>
+            <span class="stat__label">dbt tests on the GA4 model</span>
           </div>
         </div>
       </div>
@@ -713,10 +712,31 @@
         <div class="section__head reveal" style="--i:0">
           <p class="section__kicker">Portfolio</p>
           <h2 class="section__title" id="projects-title">Featured Projects</h2>
-          <p class="section__sub">Production-grade analytics pipelines, dimensional data models, cross-system reconciliation, and executive dashboards.</p>
+          <p class="section__sub">Each one starts with a business question. Some answers were no.</p>
         </div>
 
         <div class="projects-grid">
+
+          <!-- 0. NYC 8 AM Dispatch Review -->
+          <article class="project-card reveal" style="--i:1">
+            <div class="project-card__header">
+              <span class="project-card__icon" aria-hidden="true">&#128661;</span>
+              <div class="project-card__actions">
+                <a class="project-card__link" href="https://github.com/atharvasathaye/nyc-8am-dispatch-review" target="_blank" rel="noopener">GitHub &nearr;</a>
+              </div>
+            </div>
+            <h3 class="project-card__title">The 8 AM Dispatch Review</h3>
+            <p class="project-card__desc">
+              With five investigations a week, which NYC zones should a dispatch team look at first? On 251.6M ride-hail trips, a mix-adjusted ranking captured 0.91x what a simple rule did on a locked 12-week holdout, so the recommendation is to keep the simple rule. Built in DuckDB and dbt, with a Streamlit app for the Monday review.
+            </p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">DuckDB</span>
+              <span class="tag">dbt</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">GitHub Actions</span>
+            </div>
+          </article>
 
           <!-- 1. Warehouse Operations -->
           <article class="project-card reveal" style="--i:1">
@@ -726,12 +746,11 @@
                 <a class="project-card__link" href="https://github.com/atharvasathaye/warehouse-ops-analytics" target="_blank" rel="noopener">GitHub &nearr;</a>
               </div>
             </div>
-            <h3 class="project-card__title">Warehouse Operations &amp; Reconciliation Platform</h3>
+            <h3 class="project-card__title">Warehouse Feed Reconciliation</h3>
             <p class="project-card__desc">
-              End-to-end operational analytics platform integrating warehouse fulfillment (WMS), carrier tracking (TMS), and ERP item master catalogs. Implements automated cross-system reconciliation rules (timestamp anomalies, order status discrepancies), calculates operational KPIs (inventory turns, fill rates, dispatch cycle time), and feeds an executive Power BI star schema model.
+              Checks whether warehouse (WMS), transport (TMS) and ERP feeds agree before KPIs go out. Built on 100K Olist orders split into three systems with planted drift, it flags about 8,000 exceptions (quantity mismatches, orphan records, timestamps out of sequence), computes fill rate, on-time delivery and cycle time, and exports a star schema to Power BI.
             </p>
             <div class="tags">
-              <span class="tag">SQL</span>
               <span class="tag">Python</span>
               <span class="tag">FastAPI</span>
               <span class="tag">Pandas</span>
@@ -751,7 +770,7 @@
             </div>
             <h3 class="project-card__title">Podcast Ad Marketplace Analytics Pipeline</h3>
             <p class="project-card__desc">
-              Analytics engineering pipeline modeled on two-sided marketplace transaction dynamics. Extracts creator and show metadata via the iTunes Search API, generates synthetic listener and impression event streams, models dimensional tables in dbt on Google BigQuery, and automates daily CI/CD pipeline runs with data quality test assertions.
+              A dbt model of a two-sided ad marketplace. Real show metadata comes from the iTunes Search API; campaigns, downloads, impressions and payouts are generated, with planted data problems that the dbt tests catch. A daily GitHub Actions run rebuilds it, and Prophet forecasts revenue.
             </p>
             <div class="tags">
               <span class="tag">dbt</span>
@@ -759,7 +778,6 @@
               <span class="tag">Python</span>
               <span class="tag">Dimensional Modeling</span>
               <span class="tag">GitHub Actions</span>
-              <span class="tag">Looker Studio</span>
             </div>
           </article>
 
@@ -773,7 +791,7 @@
             </div>
             <h3 class="project-card__title">Supply Chain Pressure &amp; Inflation Forecasting</h3>
             <p class="project-card__desc">
-              Quantitative time-series pipeline examining the lead-lag relationship between the NY Fed Global Supply Chain Pressure Index (GSCPI) and US Consumer Price Index (CPI) inflation. Features stationarity tests (ADF), Granger causality validation across 12 lags (p &lt; 0.001), Vector Autoregression (VAR) 12-month forecasting, and a Streamlit dashboard with automated monthly GitHub Actions data refreshes.
+              Does the NY Fed Global Supply Chain Pressure Index lead US inflation? Correlation peaks at r = 0.62 with a 10-month lag, and Granger tests are significant at every lag from 1 to 12. A VAR model forecasts CPI 12 months out, and a Streamlit dashboard refreshes monthly through GitHub Actions.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
@@ -796,15 +814,13 @@
             </div>
             <h3 class="project-card__title">Digital Banking Competitive Benchmark</h3>
             <p class="project-card__desc">
-              Competitive intelligence benchmark analyzing 598,000+ CFPB consumer complaints and 2M+ mobile app store ratings across six major US financial institutions (BofA, Chase, Wells Fargo, PNC, Fifth Third, Truist). Normalized by deposit base, scores competitive gaps on a RICE framework, and deploys an interactive analytics dashboard to GitHub Pages with automated monthly ingestion.
+              How does Truist compare with Bank of America, Chase, Wells Fargo, PNC and Fifth Third? 381,669 CFPB complaints since 2020, divided by deposits, put Truist second-highest of the six. App store ratings sit alongside, and a RICE-ranked backlog orders the fixes. The page runs on GitHub Pages and the complaint counts refresh monthly.
             </p>
             <div class="tags">
-              <span class="tag">Python</span>
-              <span class="tag">NLP</span>
               <span class="tag">CFPB API</span>
               <span class="tag">JavaScript</span>
               <span class="tag">GitHub Pages</span>
-              <span class="tag">RICE Framework</span>
+              <span class="tag">GitHub Actions</span>
             </div>
           </article>
 
@@ -818,7 +834,7 @@
             </div>
             <h3 class="project-card__title">E-Commerce Growth &amp; Experimentation Analytics</h3>
             <p class="project-card__desc">
-              Analytics engineering framework for customer journey and A/B experimentation using real Google Analytics 4 (GA4) event data. Features dbt models for funnel and cohort retention alongside a Python statistical library with 18 passing unit tests covering two-proportion z-tests, Welch's t-test, Mann-Whitney U, Benjamini-Hochberg FDR correction, and Difference-in-Differences estimation.
+              Analytics engineering framework for customer journey and A/B experimentation using real Google Analytics 4 (GA4) event data. Features dbt models for funnel and cohort retention alongside a Python statistical library with 24 unit tests covering two-proportion z-tests, Welch's t-test, Mann-Whitney U, Benjamini-Hochberg FDR correction, and Difference-in-Differences estimation.
             </p>
             <div class="tags">
               <span class="tag">SQL</span>
@@ -841,15 +857,14 @@
             </div>
             <h3 class="project-card__title">Securitization Auto Finance Pipeline &amp; Reconciliation</h3>
             <p class="project-card__desc">
-              Securitization data ingestion pipeline and reconciliation engine processing SEC EDGAR ABS-EE loan-level disclosures. Normalizes subprime auto loan datasets into SQLite, validates cross-field balance and payment discrepancies, and models loan performance and delinquency metrics for Power BI portfolio analysis with automated validation tests.
+              Pulls Ford Credit loan-level data from SEC EDGAR ABS-EE filings into SQLite, maps it to a normalized loan table with credit tiers, and rolls each month's pool balance forward so any unexplained change shows up in an Excel reconciliation report. CI runs the whole pipeline on demo data and against EDGAR.
             </p>
             <div class="tags">
               <span class="tag">Python</span>
               <span class="tag">SQLite</span>
               <span class="tag">SEC EDGAR</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Financial Analytics</span>
+              <span class="tag">SQL</span>
+              <span class="tag">GitHub Actions</span>
             </div>
           </article>
 
@@ -864,7 +879,7 @@
                 Student Career Insights Dashboard
                 <a href="https://github.com/atharvasathaye/Student-Career-dashboard" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
               </div>
-              <p class="secondary-card__desc">Star schema data warehouse tracking UIUC graduate employment outcomes with SQL ETL pipeline feeding Tableau dashboards.</p>
+              <p class="secondary-card__desc">Team project: a star schema on synthesized graduate hiring records, feeding three Tableau Public dashboards.</p>
               <div class="tags"><span class="tag">SQL</span><span class="tag">Tableau</span><span class="tag">Star Schema</span></div>
             </div>
 
@@ -882,7 +897,7 @@
                 Differential Privacy Implementation
                 <a href="https://github.com/atharvasathaye/HCD_Differential_Privacy" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
               </div>
-              <p class="secondary-card__desc">Epsilon-delta differential privacy mechanisms applied to empirical datasets with privacy-utility trade-off evaluations.</p>
+              <p class="secondary-card__desc">Laplace-mechanism differential privacy on Chicago 311 service requests, comparing noisy and true counts across privacy budgets.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Data Privacy</span></div>
             </div>
 
@@ -891,7 +906,7 @@
                 AI Sprint Workflow Audit Toolkit
                 <a href="https://github.com/atharvasathaye/ai-workflow-audit-toolkit" target="_blank" rel="noopener" style="color:var(--accent);font-size:.8rem;">GitHub &nearr;</a>
               </div>
-              <p class="secondary-card__desc">Productivity auditing toolkit and MCP server for tracking velocity, code churn, and test impact in AI-assisted developer workflows.</p>
+              <p class="secondary-card__desc">A protocol and dashboard for timing sprint tasks with and without a coding assistant (mock data), plus an MCP server that gives the assistant a repo's backlog.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">Developer Productivity</span></div>
             </div>
           </div>
@@ -1044,7 +1059,7 @@
   <!-- ── Footer ── -->
   <footer>
     <div class="container">
-      <p class="footer__copy">&copy; 2026 Atharva Sathaye. Built with precision and hosted on GitHub Pages.</p>
+      <p class="footer__copy">&copy; 2026 Atharva Sathaye. Hosted on GitHub Pages.</p>
       <nav class="footer__links" aria-label="Footer">
         <a href="https://github.com/atharvasathaye" target="_blank" rel="noopener">GitHub</a>
         <a href="https://linkedin.com/in/atharva-sathaye" target="_blank" rel="noopener">LinkedIn</a>
